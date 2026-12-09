@@ -1,0 +1,144 @@
+/* 1. COLOURS: stored once as variables, used everywhere with var(--name) */
+:root {
+  --blue: #2563eb;
+  --dark-blue: #1e3a8a;
+  --green: #15803d;
+  --orange: #b45309;
+  --red: #b91c1c;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+/* 2. PAGE: background, font, no extra browser spacing */
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 3. HERO: top section with a gradient (blue fading to dark blue) */
+.hero {
+  background: linear-gradient(135deg, var(--blue), var(--dark-blue));
+  color: white;
+  text-align: center;
+  padding: 3.5rem 1rem;
+}
+.hero h1 { margin: 0.5rem 0; font-size: 2.2rem; }
+.hero .sub { margin: 0; font-size: 1.1rem; opacity: 0.9; }
+.tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* 4. MAIN: centred column. max-width stops it getting too wide, margin auto centres it */
+main {
+  max-width: 900px;
+  margin: -2rem auto 2rem;
+  padding: 0 1rem;
+}
+
+/* 5. CARD: white box with rounded corners and a light shadow */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.upload { text-align: center; }
+.upload h2 { margin: 0; }
+.hint { color: var(--muted); margin: 0.3rem 0 1rem; }
+
+/* 6. DROPBOX: dashed box around the file input */
+.dropbox {
+  border: 2px dashed var(--blue);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  background: #eff6ff;
+}
+
+/* 7. BUTTONS */
+button, input[type="file"]::file-selector-button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { opacity: 0.85; }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+/* 8. VERDICT BADGE: coloured pill (safe / needs review / duplicate) */
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+}
+.safe { background: var(--green); }
+.needs_review { background: var(--orange); }
+.duplicate { background: var(--red); }
+
+/* 9. TABLES */
+table { border-collapse: collapse; width: 100%; margin: 0.8rem 0 1.5rem; }
+th, td { border: 1px solid var(--border); padding: 0.5rem 0.7rem; text-align: left; }
+th { background: #f9fafb; }
+
+/* 10. ISSUE LIST colours */
+.error { color: var(--red); }
+.warning { color: var(--orange); }
+li { margin-bottom: 0.4rem; }
+
+/* 11. HOW IT WORKS: flexbox puts the 3 steps in one row; flex-wrap stacks them on small screens */
+.steps { display: flex; gap: 1rem; flex-wrap: wrap; }
+.step {
+  flex: 1;
+  min-width: 200px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  text-align: center;
+}
+.step h3 { margin: 0.5rem 0 0.3rem; }
+.step p { margin: 0; color: var(--muted); }
+.num {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+}
+
+/* 12. FOOTER */
+footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem; font-size: 0.9rem; }
+
+/* 13. LOADING SPINNER: a circle with one coloured edge that keeps rotating */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

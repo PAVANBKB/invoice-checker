@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invoice Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top section: big title and one-line promise -->
+  <header class="hero">
+    <h1>Check invoices before you pay them</h1>
+    <p class="sub">Upload an invoice. AI reads it, and our checks tell you if it is safe to approve.</p>
+  </header>
+
+  <main>
+    <!-- Upload box -->
+    <section class="card upload">
+      <h2>Upload an invoice</h2>
+      <p class="hint">PDF, PNG or JPG, up to 10 MB</p>
+      <div class="dropbox">
+        <input type="file" id="file" accept=".pdf,image/*">
+      </div>
+      <button id="go">Analyze invoice</button>
+      <p id="msg"></p>
+    </section>
+
+    <!-- Results appear here (filled by app.js) -->
+    <div id="out"></div>
+
+    <!-- How it works: 3 steps side by side -->
+    <section class="steps">
+      <div class="step"><span class="num">1</span><h3>Upload</h3><p>The clerk uploads a PDF or scanned invoice.</p></div>
+      <div class="step"><span class="num">2</span><h3>AI reads</h3><p>AI extracts vendor, dates, items and totals.</p></div>
+      <div class="step"><span class="num">3</span><h3>Rules check</h3><p>Code checks the maths and looks for duplicates.</p></div>
+    </section>
+  </main>
+
+  <footer>Built as a SmartDocs challenge project · A human always makes the final decision</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
