@@ -1,18 +1,28 @@
-# 🧾 The Invoice That Almost Got Paid
-
-**By Pavan M** · Associate Developer challenge for SmartDocs
+# 🧾 The Invoice That Almost Got Paid: Pavan M
 
 > **The AI reads the invoice. Code checks the AI. A human decides.**
 
----
+## 🎯 The problem, in my words
 
-## 🎯 The problem
+A city council gets hundreds of supplier invoices a week as PDFs and scans. Clerks retype them, mistakes slip through, and last month one invoice was **paid twice**. The council wants AI to read invoices, but AI can misread a blurry number or invent a value. So the real problem is trust: how does a clerk know what is safe to approve and what needs a human look?
 
-A city council gets hundreds of supplier invoices a week as PDFs and scans. Clerks retype them, mistakes slip through, and last month one invoice was **paid twice**. The council wants AI to read invoices, but AI can misread or invent values, so the clerk needs a tool they can trust.
+## ❓ Questions I asked (and the answers), and questions I'd still ask
 
-## ✅ My solution
+I could not talk to the council, so I wrote the questions I would ask and what I assumed instead. They cover what counts as a duplicate, approval limits, tax and currency, data privacy, handwritten invoices, credit notes and audit needs.
 
-Upload an invoice and the tool shows the extracted fields with a clear verdict:
+👉 Full list: [docs/QUESTIONS_AND_ASSUMPTIONS.md](docs/QUESTIONS_AND_ASSUMPTIONS.md)
+
+## 📌 Assumptions I made
+
+- One currency per invoice, and tax is a single amount
+- A duplicate means the same file, or the same vendor and invoice number
+- One clerk approves; the tool warns but does not block
+- Anything the tool is unsure about goes to a human
+- Demo with fictional data only, no real personal or financial data
+
+## 🛠️ What I built and how to run it
+
+A web tool where a clerk uploads an invoice and sees the extracted fields with a verdict:
 
 | Verdict | Meaning |
 |---|---|
@@ -20,83 +30,66 @@ Upload an invoice and the tool shows the extracted fields with a clear verdict:
 | 🟠 **Needs review** | Something looks wrong. A human should look. |
 | 🔴 **Duplicate** | Looks like an invoice already uploaded. Do not pay without checking. |
 
-## 🔍 What the tool checks
+**🔍 What the code checks after the AI reads the invoice**
 
 - [x] Vendor, invoice number, date and total are present
 - [x] Quantity × unit price = line amount
 - [x] Line items add up to the subtotal
 - [x] Subtotal + tax = total
-- [x] Dates are valid, and the due date is not before the invoice date
+- [x] Dates are valid and the due date is not before the invoice date
 - [x] The AI is confident about what it read
 - [x] The same file or the same vendor and invoice number was not uploaded before
 
-## 🛠️ Tech
+**⚙️ Tech:** Node.js, Express, HTML, CSS and JavaScript, Google Gemini (reads the invoice), MVC structure.
 
-Node.js · Express · HTML, CSS and JavaScript · Google Gemini (reads the invoice) · MVC structure
+**💡 Design choices**
 
-## 🚀 Run it
+- The AI reads, code decides. AI can be confidently wrong, but maths rules are exact.
+- The AI must return null when a value is not clearly visible, so a missing value gets flagged instead of invented.
+- The API key stays on the server and never goes to the browser or GitHub.
+- If the AI is busy, the server retries, tries a backup model, and then shows a clear message.
 
-```
-npm install
-```
-
-1. Copy `.env.example` to `.env` and add your `GEMINI_API_KEY` (free from Google AI Studio)
-2. Run `npm start`
-3. Open http://localhost:3000
-
-## 📁 Project structure
+**📁 Project structure**
 
 | Folder or file | Job |
 |---|---|
 | `server.js` | Starts the app |
 | `src/routes` | Which URL goes to which function |
 | `src/controllers` | Runs the steps in order |
-| `src/services` | The AI call (`aiService`) and the safety checks (`validationService`) |
+| `src/services` | The AI call and the safety checks |
 | `src/models` | Saves and finds invoices |
 | `public` | The page the clerk sees |
 | `docs` | Questions, assumptions and test results |
 
-## 💡 Design choices
+**🚀 Run it locally**
 
-- **AI reads, code decides.** AI can be confidently wrong, but maths rules are exact.
-- **No guessing.** If a value is not clearly visible, the AI must return null, so it gets flagged instead of invented.
-- **Secret key on the server only,** never in the browser or on GitHub.
-- **If the AI is busy,** the server retries, then tries a backup model, then shows a clear message. I added this after hitting a 503 error in testing.
+1. Run `npm install`
+2. Copy `.env.example` to `.env` and add your `GEMINI_API_KEY` (free from Google AI Studio)
+3. Run `npm start`
+4. Open http://localhost:3000
 
-## 🧪 How I checked it
+**⚠️ Known limits:** invoices are saved in a JSON file (a real system needs a database); there is no login and no purchase order matching; blurry or handwritten scans can be misread; free hosting can sleep and erase saved data; the AI service can be temporarily busy.
 
-I made 9 fictional invoices (correct, duplicate, wrong total, wrong line maths, missing number, wrong dates, blurry scan), uploaded each one, and compared the result with the answer I worked out by hand.
+## 🧪 How I checked it works
 
-👉 Results: [docs/VERIFICATION_LOG.md](docs/VERIFICATION_LOG.md)
+I made 9 fictional invoices: correct ones, an exact duplicate, a duplicate with a different layout, a wrong total, wrong line maths, a missing invoice number, a due date before the invoice date, and a blurry tilted scan. I uploaded each one and compared the result with the answer I worked out by hand.
 
-## ❓ Questions and assumptions
-
-I could not ask the council, so I wrote the questions I would ask and what I assumed instead.
-
-👉 See: [docs/QUESTIONS_AND_ASSUMPTIONS.md](docs/QUESTIONS_AND_ASSUMPTIONS.md)
-
-Main assumptions: one currency per invoice · duplicate means same file or same vendor and number · one clerk approves · anything uncertain goes to a human · fictional data only.
+👉 Results, including what went wrong: [docs/VERIFICATION_LOG.md](docs/VERIFICATION_LOG.md)
 
 ## 🤖 How I used AI tools
 
-I am a beginner and used **Claude** a lot. It helped generate the first version of the code, the test invoices and the styling, and explained how the code works. I also used it to fix the 503 error.
+I am a beginner and used **Claude** a lot. It helped generate the first version of the code, the test invoices and the styling, and it explained how the code works. I also used it to fix a Gemini 503 error and an outdated model name.
 
-My part: I ran the project, tested all nine invoices, found the real problems (duplicate on re-upload, the 503 error, the missing `data` folder on a fresh copy), and studied each file so I can explain how the upload flows through the app. I checked the AI's output against the invoices by hand and did not assume it was right.
+My part: I ran the project, tested the invoices, found the real problems (a duplicate on re-upload, the 503 error, the model name, a missing `data` folder on a fresh copy), and studied each file so I can explain how an upload flows through the app. I checked the AI's output against the invoices by hand and did not assume it was right. Gemini is also used inside the tool itself to read the invoices.
 
-## ⚠️ Known limits
+## 🔮 What I'd do next with more time
 
-- Invoices are saved in a JSON file, so a real system needs a database
-- No login and no purchase order matching
-- Blurry or handwritten scans can be misread
-- Free hosting may sleep or erase saved data
-- The AI service can be temporarily busy
+- Use a real database and add login with roles
+- Match invoices to purchase orders and an approved vendor list
+- Let the clerk correct fields, and keep an audit log
+- Require a second approver for high-value invoices
+- Show where on the document each value was read from
 
-## 🔮 Next steps
+## 🎬 Demo: live app on Render, link in my submission form
 
-Database and login · purchase order matching · let the clerk correct fields · audit log · second approver for high-value invoices
-
-## 🎬live Demo
-
-https://invoice-checker-1-iovp.onrender.com/
-
-This runs on free hosting, so the first load can take about a minute to wake up.
+The app runs on free hosting, so the first load can take about a minute to wake up.
