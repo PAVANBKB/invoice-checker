@@ -19,7 +19,7 @@ async function callGemini(model, key, buffer, mimeType) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ parts: [{ text: PROMPT }, { inline_data: { mime_type: mimeType, data: buffer.toString('base64') } }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+      generationConfig: { responseMimeType: 'application/json' }
     })
   });
 }
@@ -29,14 +29,15 @@ exports.extract = async (buffer, mimeType) => {
   if (!key) throw new Error('GEMINI_API_KEY is not set');
 
   // Try the main model first, then a backup model
-  const models = [
-    process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-    process.env.GEMINI_FALLBACK_MODEL || 'gemini-2.5-flash-lite'
+    const models = [
+    process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash'
   ];
 
   for (const model of models) {
     for (let attempt = 1; attempt <= 3; attempt++) {
-      const res = await callGemini(model, key, buffer, mimeType);
+          const res = await callGemini(model, key, buffer, mimeType);
+        console.log('Gemini', model, 'attempt', attempt, 'status', res.status);
 
       if (res.ok) {
         const json = await res.json();
