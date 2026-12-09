@@ -90,6 +90,7 @@ My part: I ran the project, tested the invoices, found the real problems (a dupl
 - Require a second approver for high-value invoices
 - Show where on the document each value was read from
 
-## 🎬 Demo: live app on Render, link in my submission form
+## 🎬 Live Demo
+Try the live app here: https://invoice-checker-1-iovp.onrender.com/
 
 The app runs on free hosting, so the first load can take about a minute to wake up.
